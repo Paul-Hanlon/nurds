@@ -63,6 +63,10 @@ function addOverlayListeners() {
         addEventListener('click', clickOnOverlay);
     document.getElementById('cheatSheet').
         addEventListener('mousedown', mouseDownOnOverlay);
+    document.getElementById('bookmarkTimeline').
+        addEventListener('click', clickOnOverlay);
+    document.getElementById('bookmarkTimeline').
+        addEventListener('mousedown', mouseDownOnOverlay);
     // block mouse wheel
     document.getElementById('popupGUI').
         addEventListener('mousewheel', mouseDownOnOverlay);
@@ -75,6 +79,12 @@ function addOverlayListeners() {
     document.getElementById('cheatSheet').
         addEventListener('onmousewheel', mouseDownOnOverlay);
     document.getElementById('cheatSheet').
+        addEventListener('DOMMouseScroll', mouseDownOnOverlay);
+    document.getElementById('bookmarkTimeline').
+        addEventListener('mousewheel', mouseDownOnOverlay);
+    document.getElementById('bookmarkTimeline').
+        addEventListener('onmousewheel', mouseDownOnOverlay);
+    document.getElementById('bookmarkTimeline').
         addEventListener('DOMMouseScroll', mouseDownOnOverlay);
     // GUI checkboxes
     document.getElementById('checkbox-showzebras').

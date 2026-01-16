@@ -84,9 +84,11 @@ function saveBookmark(name, index) {
     console.log('saving bookmark', index);
     bookmark = { 'name': name,
                  'positions': dumpPositions(),
-                 'config': dumpConfig() };
+                 'config': dumpConfig(),
+                 'timestamp': new Date().getTime() };
     bookmarks[index] = bookmark;
     storeData(['bookmarks']);
+    updateBookmarkTimeline();
 }
 
 function loadBookmark(index) {
@@ -101,6 +103,7 @@ function loadBookmark(index) {
         savePositionsToHistory();
     }
     lastVisitedBookmark = index;
+    updateBookmarkTimeline();
 }
 
 function loadPositions(positions) {

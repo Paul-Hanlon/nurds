@@ -102,7 +102,31 @@
           <select id="select-theme">
           </select>
         </div>
-      </fieldset>      
+      </fieldset>
+    </div>
+
+    <!-- bookmark timeline -->
+    <div id="bookmarkTimeline" class="HUD bottomBound noSelection">
+      <fieldset>
+        <legend>Bookmark Timeline</legend>
+        <div class="HUDcontent">
+          <svg id="timelineSVG" width="800" height="80" viewBox="0 0 800 80">
+            <!-- Timeline background -->
+            <rect id="timelineBackground" x="50" y="30" width="700" height="20"
+                  fill="#333" stroke="#666" stroke-width="1" rx="2" />
+            <!-- Timeline ticks (half-second intervals) will be drawn here -->
+            <g id="timelineTicks"></g>
+            <!-- Bookmark markers will be drawn here -->
+            <g id="bookmarkMarkers"></g>
+            <!-- Current position indicator -->
+            <line id="timelineCurrentIndicator" x1="-100" y1="25" x2="-100" y2="55"
+                  stroke="#ff0" stroke-width="2" class="invisible" />
+          </svg>
+          <div id="timelineInfo" style="font-size: 10px; text-align: center;">
+            Click on a bookmark to load it
+          </div>
+        </div>
+      </fieldset>
     </div>
 
     <!-- cheat sheet for keyboard shortcuts -->
@@ -394,6 +418,7 @@
     <script src="scripts/motion.js"></script>
     <script src="scripts/positions.js"></script>
     <script src="scripts/persistence.js"></script>
+    <script src="scripts/timeline.js"></script>
     <script src="scripts/keys.js"></script>
     <script src="scripts/dump.js"></script>
     <script src="scripts/interaction.js"></script>

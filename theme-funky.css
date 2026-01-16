@@ -205,3 +205,30 @@ path.virtualDistanceLine {
     -ms-user-select: none;
     user-select: none;
 }
+
+/* Bookmark Timeline Styles */
+#bookmarkTimeline {
+    visibility: visible;
+    max-width: 820px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+#bookmarkTimeline fieldset {
+    border: 1px solid #666;
+    padding: 5px;
+}
+
+#bookmarkTimeline legend {
+    font-size: 12px;
+    font-weight: bold;
+    padding: 0 5px;
+}
+
+.bookmark-marker {
+    transition: r 0.2s ease;
+}
+
+.bookmark-marker:hover {
+    r: 8;
+}

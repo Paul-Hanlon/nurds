@@ -42,6 +42,10 @@ function restoreStoredDataLocalStorage() {
     }
     if (localStorage.bookmarks) {
         bookmarks = JSON.parse(localStorage.bookmarks);
+        // Update timeline after restoring bookmarks
+        if (typeof updateBookmarkTimeline !== 'undefined') {
+            updateBookmarkTimeline();
+        }
     }
 }
 
@@ -61,6 +65,10 @@ function restoreStoredDataChromeStorage() {
         }
         if ('bookmarks' in items) {
             bookmarks = items['bookmarks'];
+            // Update timeline after restoring bookmarks
+            if (typeof updateBookmarkTimeline !== 'undefined') {
+                updateBookmarkTimeline();
+            }
         }
         checkPositions();
         updateNumbers();
