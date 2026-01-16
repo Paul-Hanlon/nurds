@@ -23,6 +23,7 @@ function historyBack(nSteps) {
     nSteps = (typeof nSteps === 'undefined') ? 1 : nSteps;
     currentPointInHistory = Math.max(0, currentPointInHistory - nSteps);
     loadPositions(positionHistory[currentPointInHistory]);
+    updateTimelineDisplay();
 }
 
 function historyForward(nSteps) {
@@ -30,6 +31,7 @@ function historyForward(nSteps) {
     currentPointInHistory = Math.min(currentPointInHistory + nSteps,
                                      positionHistory.length - 1);
     loadPositions(positionHistory[currentPointInHistory]);
+    updateTimelineDisplay();
 }
     
 function savePositionsToHistory() {
@@ -50,6 +52,7 @@ function savePositionsToHistory() {
     // if (runningChromeApp()) {
         storeData( [ 'positionHistory', 'currentPointInHistory' ] );
     // }
+    updateTimelineDisplay();
 }
 
 // create a copy of current positions
@@ -99,6 +102,7 @@ function loadBookmark(index) {
         storeData(['config']);
         loadPositions(bookmarks[index]['positions']);
         savePositionsToHistory();
+        updateTimelineDisplay();
     }
     lastVisitedBookmark = index;
 }
@@ -225,9 +229,10 @@ function toggleRecording() {
 
 function resetHistory() {
     positionHistory = JSON.parse(JSON.stringify(defaultHistory));
-    currentPointInHistory = 0;    
+    currentPointInHistory = 0;
     loadPositions(positionHistory[currentPointInHistory]);
     savePositionsToHistory();
+    updateTimelineDisplay();
 }
 
 // called when we start recording a script
@@ -303,4 +308,28 @@ function setTeamColour(team, colour) {
     config[team + 'colour'] = colour;
     storeData(['config']);
     updateTeamColours();
+}
+
+// Timeline functions for interactive history browsing
+function updateTimelineDisplay() {
+    var timeline = document.getElementById('history-timeline');
+    var positionSpan = document.getElementById('history-position');
+    var lengthSpan = document.getElementById('history-length');
+
+    if (timeline && positionSpan && lengthSpan) {
+        var historyLength = positionHistory.length;
+        timeline.max = Math.max(0, historyLength - 1);
+        timeline.value = currentPointInHistory;
+        positionSpan.textContent = currentPointInHistory + 1;
+        lengthSpan.textContent = historyLength;
+    }
+}
+
+function navigateToHistoryPoint(index) {
+    index = parseInt(index);
+    if (index >= 0 && index < positionHistory.length) {
+        currentPointInHistory = index;
+        loadPositions(positionHistory[currentPointInHistory]);
+        updateTimelineDisplay();
+    }
 }

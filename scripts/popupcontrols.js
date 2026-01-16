@@ -124,6 +124,17 @@ function addOverlayListeners() {
         addEventListener('click', function(evt) { historyForward(10); } );
     document.getElementById('button-resethistory').
         addEventListener('click', function(evt) { resetHistory(); } );
+    // history timeline slider
+    var timelineSlider = document.getElementById('history-timeline');
+    if (timelineSlider) {
+        timelineSlider.addEventListener('input', function(evt) {
+            navigateToHistoryPoint(timelineSlider.value);
+        });
+        timelineSlider.addEventListener('mousedown', mouseDownOnOverlay);
+        timelineSlider.addEventListener('mousewheel', mouseDownOnOverlay);
+        timelineSlider.addEventListener('onmousewheel', mouseDownOnOverlay);
+        timelineSlider.addEventListener('DOMMouseScroll', mouseDownOnOverlay);
+    }
     // bookmark save/load
     var bookmarkSelect = document.getElementById('select-bookmarks');
     document.getElementById('button-savebookmark').

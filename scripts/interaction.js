@@ -107,6 +107,8 @@ function initialise() {
     // } else {
         timeOfLastSave = new Date().getTime();
     // }
+    // initialize timeline display
+    updateTimelineDisplay();
     
     // // Political advertisement button
     // document.getElementById('PolButton').
