@@ -43,8 +43,8 @@ function svgFileContent() {
 function createAnimation(repeat) {
     // default behaviour: repeat the animation
     repeat = typeof repeat !== 'undefined' ? repeat : true;
-    // duration of one frame in seconds
-    var frameDuration = historySavePeriod / 1000.0;
+    // duration of one frame in seconds (200ms)
+    var frameDuration = 0.2;
     // this is where we store the animation
     var animation = '<set id="scriptStart" xlink:href="#recButton"' +
         ' attributeName="class" to="invisible" dur="1ms" begin="0';

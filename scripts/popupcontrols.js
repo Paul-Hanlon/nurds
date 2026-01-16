@@ -113,31 +113,6 @@ function addOverlayListeners() {
         addEventListener('click',
                          function(evt) { toggleConfigValue('showEZ');
                                          checkPositions() } );
-    // history navigation
-    document.getElementById('button-fastrewind').
-        addEventListener('click', function(evt) { historyBack(10); } );
-    document.getElementById('button-rewind').
-        addEventListener('click', function(evt) { historyBack(1); } );
-    document.getElementById('button-forward').
-        addEventListener('click', function(evt) { historyForward(1); } );
-    document.getElementById('button-fastforward').
-        addEventListener('click', function(evt) { historyForward(10); } );
-    document.getElementById('button-resethistory').
-        addEventListener('click', function(evt) { resetHistory(); } );
-    // bookmark save/load
-    var bookmarkSelect = document.getElementById('select-bookmarks');
-    document.getElementById('button-savebookmark').
-        addEventListener('click',
-                         function(evt) {
-                             var tmp = bookmarkSelect.value;
-                             saveBookmark('', parseInt(tmp));
-                         } );
-    document.getElementById('button-loadbookmark').
-        addEventListener('click',
-                         function(evt) {
-                             var tmp = bookmarkSelect.value;
-                             loadBookmark(parseInt(tmp));
-                         } );
     // colour selection
     var colourA = document.getElementById('button-colour-teamA');
     colourA.addEventListener('input', function(evt) {

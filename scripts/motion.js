@@ -67,12 +67,6 @@ function doubleClick(evt) {
 }
 
 function mouseUp(evt) {
-    // save the current position in case there was a modification from
-    // the previous one
-    if ( currentObject &&
-         (evt.clientX != motionStartX || evt.clientY != motionStartY) ) {
-        savePositionsToHistory();
-    }
     // the mouse is up, we don't drag anything anymore
     buttonDown = false;
     // therefore we're also not selecting anything any longer
@@ -99,7 +93,6 @@ function mouseMove(evt){
     if (buttonDown && currentObject) {
         drag(evt);
         checkPositions();
-        saveIfNeeded();
     } else if (buttonDown) { // case where we select using a rectangle
         mousePoint.x = evt.clientX;
         mousePoint.y = evt.clientY;
@@ -259,7 +252,6 @@ function toggleSkaterDown(skater) {
         console.log(getNurdsAttr(skater, 'stance'));
     }
     checkPositions();
-    savePositionsToHistory();
 }
 
 function moveSkater(skater, x, y) {
@@ -470,11 +462,5 @@ function refFollowsMu(ref, mu, baseSpeed, forward, faster, refType) {
     } else {         // otherwise we get closer to it
         var speed = Math.min(Math.abs(diff) * .3, refSpeed);
         skateSkater(ref, speed, diff >= 0, faster, refType);
-    }
-}
-
-function saveIfNeeded() {
-    if (new Date().getTime() - timeOfLastSave > historySavePeriod) {
-        savePositionsToHistory();
     }
 }

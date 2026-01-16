@@ -60,10 +60,6 @@ function addAllListeners() {
 
     document.addEventListener('keydown', keyDown);
 
-    document.addEventListener('mousewheel', mouseWheel);
-    document.addEventListener('onmousewheel', mouseWheel);
-    document.addEventListener('DOMMouseScroll', mouseWheel);
-
     // block browser events such as ctrl-click and shift-click
     document.addEventListener('click', blockEvent);
     // document.addEventListener('mousedown', blockEvent);
@@ -88,10 +84,6 @@ function addAllListeners() {
 function initialise() {
     // restore data from previous sessions
     restoreStoredData();
-    // set history to default if non-existing
-    if (positionHistory.length == 0) {
-        resetHistory();
-    }
     // initial position detection
     updateNumbers();
     updateMiddleLine();
@@ -99,15 +91,7 @@ function initialise() {
     addAllListeners();
     checkPositions();
     // updateTeamColours(); NOW DONE WHEN SETTING A THEME
-    //
-    // // start a new history if there isn't already one
-    // if (positionHistory.length == 0) {
-    //     // store initial position in history
-    //     savePositionsToHistory();
-    // } else {
-        timeOfLastSave = new Date().getTime();
-    // }
-    
+
     // // Political advertisement button
     // document.getElementById('PolButton').
     //     addEventListener('click', function(evt) {
@@ -116,10 +100,6 @@ function initialise() {
 }
 
 function endOfSession(event) {
-    // save history
-    storeData( [ 'positionHistory', 'currentPointInHistory' ] );
-
-
     // var msg = "hop hop hop";
     // (event || window.event).returnValue = msg;
     // return msg;

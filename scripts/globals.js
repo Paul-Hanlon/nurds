@@ -52,8 +52,6 @@ var trackLength = 2 * (straightawayLength + halfCircleLength);
 // classes used by CSS to represent graphically skater status
 var skaterStatuses = [ 'OOP', 'OOB', 'pack', 'nopack', 'down' ]
 // console.log(skaterSW, trackSW);
-// how often we save history when moving stuff (in milliseconds)
-var historySavePeriod = 200;
 var trackMuSteps = [ 0,
                      straightawayLength,
                      straightawayLength + halfCircleLength,
@@ -99,15 +97,6 @@ config = {};
 for (key in defaultConfig) {
     config[key] = defaultConfig[key];
 }
-
-// history management
-bookmarks = [];
-lastVisitedBookmark = -1;
-currentPointInHistory = 0;
-// actual array used for history
-positionHistory = []
-// default history value
-defaultHistory = [[{"id":"pivotA","x":"546","y":"22","currentlap":"0","stance":"upright"},{"id":"pivotB","x":"513","y":"123","currentlap":"0","stance":"upright"},{"id":"blockerA1","x":"545","y":"61","currentlap":"0","stance":"upright"},{"id":"blockerA2","x":"546","y":"91","currentlap":"0","stance":"upright"},{"id":"blockerA3","x":"546","y":"122","currentlap":"0","stance":"upright"},{"id":"blockerB1","x":"516","y":"53","currentlap":"0","stance":"upright"},{"id":"blockerB2","x":"517","y":"84","currentlap":"0","stance":"upright"},{"id":"blockerB3","x":"516","y":"23","currentlap":"0","stance":"upright"},{"id":"jammerA","x":"584","y":"59","currentlap":"0","stance":"upright"},{"id":"jammerB","x":"583","y":"90","currentlap":"0","stance":"upright"},{"id":"IPR1","x":"396","y":"231"},{"id":"IPR2","x":"579","y":"228"},{"id":"OPR1","x":"260","y":"-20"},{"id":"OPR2","x":"476","y":"-22"},{"id":"OPR3","x":"566","y":"-30"},{"id":"JRA","x":"569","y":"185"},{"id":"JRB","x":"594","y":"169"}]]
 
 function setContext() {
     context = 'browser';

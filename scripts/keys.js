@@ -2,11 +2,7 @@
 
 function keyDown(evt) {
     code = parseInt(evt.keyCode);
-    if (code == 37) { // left key
-        historyBack();
-    } else if (code == 39) { // right key
-        historyForward();
-    } else if (code == '32') { // space bar
+    if (code == '32') { // space bar
         toggleConfigValue('showpack');
         checkPositions();
     } else if (code == '80') { // P
@@ -34,8 +30,6 @@ function keyDown(evt) {
         toggleMiddleLine();
     } else if (code == '90') { // Z
         toggleZebras();
-    } else if (code == '27') { // Escape
-        resetHistory();
     } else if (code == '73') { // I
         // only toggle popup controls if they are defined
         if (document.getElementById('popupGUI')) {
@@ -46,13 +40,6 @@ function keyDown(evt) {
         if (document.getElementById('cheatSheet')) {
             toggleOverlay('cheatSheet');
         }
-    } else if ( code >= 48 && code <= 57 ) { // digits
-        number = getNumberFromKeys(evt);
-        if (evt.shiftKey) {
-            saveBookmark('', number);
-        } else {
-            loadBookmark(number);
-        }
     } else if (code == '71') { // G
         dumpStatic();
     } else if (code == '72') { // H
@@ -62,17 +49,4 @@ function keyDown(evt) {
     } else {
         //console.log(code);
     }
-}
-
-// alt = +10
-function getNumberFromKeys(evt) {
-    number = evt.altKey ? 10 : 0;
-    code = parseInt(evt.keyCode);
-    if (code == 48) { // 0 key
-        number += 9;
-    } else {
-        number += code - 49;
-    }
-    console.log(number);
-    return number;
 }

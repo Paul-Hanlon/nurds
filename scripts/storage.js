@@ -32,17 +32,6 @@ function restoreStoredDataLocalStorage() {
         config = JSON.parse(localStorage.config);
         sanitizeConfig();
     }
-    if (localStorage.positionHistory) {
-        positionHistory = JSON.parse(localStorage.positionHistory);
-        currentPointInHistory = JSON.parse(localStorage.currentPointInHistory);
-        if ( currentPointInHistory >= 0 &&
-             currentPointInHistory < positionHistory.length ) {
-            loadPositions(positionHistory[currentPointInHistory]);
-        }
-    }
-    if (localStorage.bookmarks) {
-        bookmarks = JSON.parse(localStorage.bookmarks);
-    }
 }
 
 // restore all data saved from previous sessions: chrome app version
@@ -52,21 +41,10 @@ function restoreStoredDataChromeStorage() {
             config = items['config'];
             sanitizeConfig();
         }
-        if ('positionHistory' in items) {
-            positionHistory = items['positionHistory'];
-        }
-        if ('currentPointInHistory' in items) {
-            currentPointInHistory = items['currentPointInHistory'];
-            loadPositions(positionHistory[currentPointInHistory]);
-        }
-        if ('bookmarks' in items) {
-            bookmarks = items['bookmarks'];
-        }
         checkPositions();
         updateNumbers();
     };
-    var keys = ['positionHistory', 'currentPointInHistory',
-                'config', 'bookmarks' ];
+    var keys = ['config'];
     if ( storageMethod == 'chrome.storage.local' ) {
         chrome.storage.local.get( keys, callback );
     }
@@ -86,15 +64,8 @@ function storeData(keys) {
 // function wrapper: store data for further sessions
 function storeDataLocalStorage(keys) {
     for (var i=0; i < keys.length; i++) {
-        if (keys[i] == 'positionHistory') {
-            localStorage.positionHistory = JSON.stringify(positionHistory);
-        } else if (keys[i] == 'currentPointInHistory') {
-            localStorage.currentPointInHistory =
-                JSON.stringify(currentPointInHistory);
-        } else if (keys[i] == 'config') {
+        if (keys[i] == 'config') {
             localStorage.config = JSON.stringify(config);
-        } else if (keys[i] == 'bookmarks') {
-            localStorage.bookmarks = JSON.stringify(bookmarks);
         }
     }
 }
@@ -105,12 +76,6 @@ function storeDataChromeStorage(keys) {
     for (var i=0; i < keys.length; i++) {
         if (keys[i] == 'config') {
             tmp['config'] = config;
-        } else if (keys[i] == 'positionHistory') {
-            tmp['positionHistory'] = positionHistory;
-        } else if (keys[i] == 'currentPointInHistory') {
-            tmp['currentPointInHistory'] = currentPointInHistory;
-        } else if (keys[i] == 'bookmarks') {
-            tmp['bookmarks'] = bookmarks;
         }
     }
     var callback = function() {

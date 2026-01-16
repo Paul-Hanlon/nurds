@@ -1,56 +1,4 @@
-// configuration, history, bookmarks
-
-function visitNextBookmark() {
-    if (lastVisitedBookmark != -1) {
-        index = modulo(lastVisitedBookmark + 1, bookmarks.length);
-    } else {
-        index = 0;
-    }
-    loadBookmark(index);
-}
-
-function visitPreviousBookmark() {
-    if (lastVisitedBookmark != -1) {
-        index = modulo(lastVisitedBookmark - 1, bookmarks.length);
-    } else {
-        index = 0;
-    }
-    loadBookmark(index);
-}
-
-// move one step forward in history
-function historyBack(nSteps) {
-    nSteps = (typeof nSteps === 'undefined') ? 1 : nSteps;
-    currentPointInHistory = Math.max(0, currentPointInHistory - nSteps);
-    loadPositions(positionHistory[currentPointInHistory]);
-}
-
-function historyForward(nSteps) {
-    nSteps = (typeof nSteps === 'undefined') ? 1 : nSteps;
-    currentPointInHistory = Math.min(currentPointInHistory + nSteps,
-                                     positionHistory.length - 1);
-    loadPositions(positionHistory[currentPointInHistory]);
-}
-    
-function savePositionsToHistory() {
-    positions = dumpPositions();
-    currentPointInHistory += 1;
-    positionHistory[currentPointInHistory] = positions;
-    timeOfLastSave = new Date().getTime();
-    // prune remainder of future history if we start doing stuff again
-    if (currentPointInHistory != positionHistory.length - 1) {
-        positionHistory.splice(currentPointInHistory + 1);
-    }
-    // if we're recording a script, update it
-    if (recording) {
-        updateScript();
-    }
-    // // if we're running a chrome app, store history data (otherwise we store
-    // // it at the end)
-    // if (runningChromeApp()) {
-        storeData( [ 'positionHistory', 'currentPointInHistory' ] );
-    // }
-}
+// configuration
 
 // create a copy of current positions
 function dumpPositions() {
@@ -80,29 +28,6 @@ function dumpConfig() {
     return conf;
 }
 
-function saveBookmark(name, index) {
-    console.log('saving bookmark', index);
-    bookmark = { 'name': name,
-                 'positions': dumpPositions(),
-                 'config': dumpConfig() };
-    bookmarks[index] = bookmark;
-    storeData(['bookmarks']);
-}
-
-function loadBookmark(index) {
-    console.log('loading bookmark', index);
-    if (bookmarks[index]) {
-        keys = Object.keys(config);
-        for (var i=0; i < keys.length; i++) {
-            config[keys[i]] = bookmarks[index]['config'][keys[i]];
-        }
-        storeData(['config']);
-        loadPositions(bookmarks[index]['positions']);
-        savePositionsToHistory();
-    }
-    lastVisitedBookmark = index;
-}
-
 function loadPositions(positions) {
     for (var i=0; i < positions.length; i++) {
         var skater = document.getElementById(positions[i]['id']);
@@ -125,11 +50,6 @@ function loadPositions(positions) {
     }
     checkPositions();
     updateExtras();
-    // // if we're running a chrome app, store history data (otherwise we store
-    // // it at the end)
-    // if (runningChromeApp()) {
-    storeData( [ 'positionHistory', 'currentPointInHistory' ] );
-    // }
 }
 
 // pre-condition: value is boolean
@@ -145,29 +65,6 @@ function toggleConfigValue(key) {
         updateCheckBox(key);
     }
 }
-
-function mouseWheel(evt) {
-    var value;
-    if ('wheelDelta' in evt) {
-        value = evt.wheelDelta;
-    } else if ('detail' in evt) { // firefox
-        value = evt.detail * -40;
-    }
-    if (evt.altKey) {
-        if (value < 0) {
-            visitPreviousBookmark();
-        } else {
-            visitNextBookmark();
-        }
-    } else {
-        if (value < 0) {
-            historyBack();
-        } else {
-            historyForward();
-        }
-    }
-}
-
 
 function toggleNumbers() {
     toggleConfigValue('shownumbers');
@@ -221,13 +118,6 @@ function toggleRecording() {
         updateScript();
         stopRecording();
     }
-}
-
-function resetHistory() {
-    positionHistory = JSON.parse(JSON.stringify(defaultHistory));
-    currentPointInHistory = 0;    
-    loadPositions(positionHistory[currentPointInHistory]);
-    savePositionsToHistory();
 }
 
 // called when we start recording a script
